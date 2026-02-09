@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle Solver Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Wordle Solver Tool</h1>
+        
+        <div class="main-content">
+            <!-- Left Panel: Suggestions -->
+            <div class="panel suggestions-panel">
+                <h2>Top Suggestions</h2>
+                <div class="suggestions-list">
+                    <div class="suggestion" id="suggestion-0">1) CRANE</div>
+                    <div class="suggestion" id="suggestion-1">2) SLATE</div>
+                    <div class="suggestion" id="suggestion-2">3) TRUCE</div>
+                    <div class="suggestion" id="suggestion-3">4) ADIEU</div>
+                    <div class="suggestion" id="suggestion-4">5) TREAD</div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Input and Controls -->
+            <div class="panel input-panel">
+                <h2>Enter Guess and Feedback</h2>
+                
+                <!-- Guess Input Grid -->
+                <div class="guess-grid">
+                    <!-- Letter inputs -->
+                    <div class="letter-row">
+                        <input type="text" class="letter-input" id="input-0" maxlength="1" autocomplete="off">
+                        <input type="text" class="letter-input" id="input-1" maxlength="1" autocomplete="off">
+                        <input type="text" class="letter-input" id="input-2" maxlength="1" autocomplete="off">
+                        <input type="text" class="letter-input" id="input-3" maxlength="1" autocomplete="off">
+                        <input type="text" class="letter-input" id="input-4" maxlength="1" autocomplete="off">
+                    </div>
+                    
+                    <!-- Color buttons -->
+                    <div class="color-row">
+                        <button class="color-btn" id="color-0" data-state="white">SELECT<br>COLOR</button>
+                        <button class="color-btn" id="color-1" data-state="white">SELECT<br>COLOR</button>
+                        <button class="color-btn" id="color-2" data-state="white">SELECT<br>COLOR</button>
+                        <button class="color-btn" id="color-3" data-state="white">SELECT<br>COLOR</button>
+                        <button class="color-btn" id="color-4" data-state="white">SELECT<br>COLOR</button>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button class="btn btn-secondary" id="undo-btn">UNDO WORD</button>
+                    <button class="btn btn-primary" id="guess-btn">GUESS</button>
+                    <button class="btn btn-secondary" id="autofill-btn">AUTO FILL</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Game State -->
+            <div class="panel game-state-panel">
+                <h2>Current Game State</h2>
+                <div class="game-grid" id="game-grid">
+                    <!-- 6 rows of 5 tiles each -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="bottom-controls">
+            <button class="btn btn-danger" id="reset-btn">RESET GAME</button>
+        </div>
+    </div>
+
+    <!-- Modal for game completion -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Game Over</h2>
+            <p id="modal-message"></p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="modal-restart">Restart</button>
+                <button class="btn btn-secondary" id="modal-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game-logic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
